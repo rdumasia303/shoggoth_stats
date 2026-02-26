@@ -1,0 +1,16 @@
+[Unit]
+Description=System Monitoring Dashboard
+After=network.target
+
+[Service]
+Type=simple
+User=rdumasia
+Group=rdumasia
+WorkingDirectory=/home/rdumasia/hosted_applications/system-dashboard
+ExecStart=/home/rdumasia/hosted_applications/system-dashboard/venv/bin/uvicorn server:app --host 127.0.0.1 --port 8100
+Restart=always
+RestartSec=5
+Environment=PATH=/home/rdumasia/hosted_applications/system-dashboard/venv/bin:/usr/bin:/bin
+
+[Install]
+WantedBy=multi-user.target
